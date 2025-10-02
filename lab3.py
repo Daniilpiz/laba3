@@ -2,16 +2,14 @@ class Node:
     """Узел связного списка"""
     def __init__(self, data, priority=None):
         self.data = data
-        self.priority = priority  # Для приоритетной очереди
+        self.priority = priority
         self.next = None
 
 class PriorityQueue:
-    """Приоритетная очередь (больший приоритет = ближе к началу)"""
     def __init__(self):
         self.head = None
     
     def is_empty(self):
-        """Проверка на пустоту"""
         return self.head is None
     
     def push(self, data, priority):
@@ -157,61 +155,61 @@ class Stack:
         print(" -> ".join(elements))
 
 # Демонстрация работы всех структур
-if __name__ == "__main__":
-    print("=== ДЕМОНСТРАЦИЯ РАБОТЫ СТРУКТУР ДАННЫХ ===\n")
+# if __name__ == "__main__":
+#     print("=== ДЕМОНСТРАЦИЯ РАБОТЫ СТРУКТУР ДАННЫХ ===\n")
     
-    # Приоритетная очередь
-    print("1. ПРИОРИТЕТНАЯ ОЧЕРЕДЬ:")
-    pq = PriorityQueue()
+#     # Приоритетная очередь
+#     print("1. ПРИОРИТЕТНАЯ ОЧЕРЕДЬ:")
+#     pq = PriorityQueue()
     
-    # Добавляем элементы с разными приоритетами
-    pq.push("Задача 1", 1)
-    pq.push("Срочная задача", 10)
-    pq.push("Задача 2", 2)
-    pq.push("Очень срочно", 15)
+#     # Добавляем элементы с разными приоритетами
+#     pq.push("сделать ээс", 1)
+#     pq.push("в 8 корпус", 10)
+#     pq.push("сделать ловиз", 2)
+#     pq.push("В пятёрочку", 15)
     
-    print("Содержимое после добавления:")
-    pq.display()
+#     print("Содержимое после добавления:")
+#     pq.display()
     
-    print(f"Следующий элемент: {pq.peek()}")
-    print(f"Извлекаем: {pq.pop()}")
-    print("Содержимое после извлечения:")
-    pq.display()
+#     print(f"Следующий элемент: {pq.peek()}")
+#     print(f"Извлекаем: {pq.pop()}")
+#     print("Содержимое после извлечения:")
+#     pq.display()
     
-    print("\n" + "="*50 + "\n")
+#     print("\n" + "="*50 + "\n")
     
-    # Очередь
-    print("2. ОЧЕРЕДЬ (FIFO):")
-    queue = Queue()
+#     # Очередь
+#     print("2. ОЧЕРЕДЬ (FIFO):")
+#     queue = Queue()
     
-    # Добавляем элементы
-    queue.enqueue("Первый")
-    queue.enqueue("Второй")
-    queue.enqueue("Третий")
+#     # Добавляем элементы
+#     queue.enqueue(1)
+#     queue.enqueue(2)
+#     queue.enqueue(3)
     
-    print("Содержимое после добавления:")
-    queue.display()
+#     print("Содержимое после добавления:")
+#     queue.display()
     
-    print(f"Первый в очереди: {queue.peek()}")
-    print(f"Извлекаем: {queue.dequeue()}")
-    print("Содержимое после извлечения:")
-    queue.display()
+#     print(f"Первый в очереди: {queue.peek()}")
+#     print(f"Извлекаем: {queue.dequeue()}")
+#     print("Содержимое после извлечения:")
+#     queue.display()
     
-    print("\n" + "="*50 + "\n")
+#     print("\n" + "="*50 + "\n")
     
-    # Стек
-    print("3. СТЕК (LIFO):")
-    stack = Stack()
+#     # Стек
+#     print("3. СТЕК (LIFO):")
+#     stack = Stack()
     
-    # Добавляем элементы
-    stack.push("Первый")
-    stack.push("Второй")
-    stack.push("Третий")
+#     # Добавляем элементы
+#     stack.push("Первый")
+#     stack.push("Второй")
+#     stack.push("Третий")
     
-    print("Содержимое после добавления:")
-    stack.display()
+#     print("Содержимое после добавления:")
+#     stack.display()
     
-    print(f"Верхний элемент: {stack.peek()}")
-    print(f"Извлекаем: {stack.pop()}")
-    print("Содержимое после извлечения:")
-    stack.display()
+#     print(f"Верхний элемент: {stack.peek()}")
+#     print(f"Извлекаем: {stack.pop()}")
+#     print("Содержимое после извлечения:")
+#     stack.display()
