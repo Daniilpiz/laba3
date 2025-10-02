@@ -4,13 +4,23 @@ class Node:
         self.data = data
         self.priority = priority
         self.next = None
-
+        
 class PriorityQueue:
     def __init__(self):
         self.head = None
     
     def is_empty(self):
         return self.head is None
+    
+    def leng(self):
+        cnt = 0
+        current = self.head
+
+        while current is not None:
+            cnt+=1
+            current = current.next
+
+        return cnt
     
     def push(self, data, priority):
         """Добавление элемента с приоритетом"""
@@ -36,7 +46,12 @@ class PriorityQueue:
             raise IndexError("Приоритетная очередь пуста")
         
         data = self.head.data
-        self.head = self.head.next
+        "сделать, чтобы можгно было из всео выбратьопределённый элемент изменить или удалить"
+        if self.head.next is None:
+            self.head = None  
+        else:
+            self.head = self.head.next
+
         return data
     
     def peek(self):
@@ -57,6 +72,28 @@ class PriorityQueue:
             elements.append(f"({current.data}, приоритет: {current.priority})")
             current = current.next
         print(" -> ".join(elements))
+        
+    def dop(self, nazv):
+        if self.is_empty():
+            raise IndexError("Приоритетная очередь пуста")
+        
+        if self.head.data == nazv:
+            self.head = self.head.next
+            return 
+        current  = self.head
+
+        while current.next is not None:
+            if current.next.data == nazv:
+                current.next = current.next.next
+                return
+            current = current.next
+        
+        raise ValueError(f"Элемент с данными '{nazv}' не найден")
+
+
+
+
+
 
 class Queue:
     """Очередь (FIFO - First In First Out)"""
@@ -68,8 +105,17 @@ class Queue:
         """Проверка на пустоту"""
         return self.head is None
     
+    def leng(self):
+        cnt = 0
+        current = self.head
+
+        while current is not None:
+            cnt+=1
+            current = current.next
+
+        return cnt
+    
     def enqueue(self, data):
-        """Добавление элемента в конец очереди"""
         new_node = Node(data)
         
         if self.is_empty():
@@ -79,7 +125,6 @@ class Queue:
             self.tail = new_node
     
     def dequeue(self):
-        """Извлечение элемента из начала очереди"""
         if self.is_empty():
             raise IndexError("Очередь пуста")
         
@@ -93,13 +138,11 @@ class Queue:
         return data
     
     def peek(self):
-        """Просмотр первого элемента без извлечения"""
         if self.is_empty():
             raise IndexError("Очередь пуста")
         return self.head.data
     
     def display(self):
-        """Вывод содержимого очереди"""
         if self.is_empty():
             print("Очередь пуста")
             return
@@ -111,10 +154,36 @@ class Queue:
             current = current.next
         print(" -> ".join(elements))
 
+    def dop(self, nazv):
+        if self.is_empty():
+            raise IndexError("Приоритетная очередь пуста")
+        
+        if self.head.data == nazv:
+            self.head = self.head.next
+            return 
+        current  = self.head
+
+        while current.next is not None:
+            if current.next.data == nazv:
+                current.next = current.next.next
+                return
+            current = current.next
+        
+        raise ValueError(f"Элемент с данными '{nazv}' не найден")
+
 class Stack:
-    """Стек (LIFO - Last In First Out)"""
     def __init__(self):
         self.top = None
+    
+    def leng(self):
+        cnt = 0
+        current = self.head
+
+        while current is not None:
+            cnt+=1
+            current = current.next
+
+        return cnt
     
     def is_empty(self):
         """Проверка на пустоту"""
@@ -153,63 +222,46 @@ class Stack:
             elements.append(str(current.data))
             current = current.next
         print(" -> ".join(elements))
+    
+    def dop(self, nazv):
+        if self.is_empty():
+            raise IndexError("Приоритетная очередь пуста")
+        
+        if self.head.data == nazv:
+            self.head = self.head.next
+            return 
+        current  = self.head
+
+        while current.next is not None:
+            if current.next.data == nazv:
+                current.next = current.next.next
+                return
+            current = current.next
+        
+        raise ValueError(f"Элемент с данными '{nazv}' не найден")
 
 # Демонстрация работы всех структур
-# if __name__ == "__main__":
-#     print("=== ДЕМОНСТРАЦИЯ РАБОТЫ СТРУКТУР ДАННЫХ ===\n")
+if __name__ == "__main__":
+    print("=== ДЕМОНСТРАЦИЯ РАБОТЫ СТРУКТУР ДАННЫХ ===\n")
     
-#     # Приоритетная очередь
-#     print("1. ПРИОРИТЕТНАЯ ОЧЕРЕДЬ:")
-#     pq = PriorityQueue()
+    # Приоритетная очередь
+    print("1. ПРИОРИТЕТНАЯ ОЧЕРЕДЬ:")
+    pq = PriorityQueue()
+    pq.push("Задача1", 1)
+    pq.push("Задача2", 2)
+    pq.push("Задача3", 3)
+
+    print("Содержимое после добавления:")
+    pq.display()
+    pq.dop("Задача1")
+    pq.display()
+
+
     
-#     # Добавляем элементы с разными приоритетами
-#     pq.push("сделать ээс", 1)
-#     pq.push("в 8 корпус", 10)
-#     pq.push("сделать ловиз", 2)
-#     pq.push("В пятёрочку", 15)
     
-#     print("Содержимое после добавления:")
-#     pq.display()
+    # print(f"Следующий элемент: {pq.peek()}")
+    # while pq.leng()!=0:
+    #     print(f"Извлекаем: {pq.pop()}")
+    #     print("Содержимое после извлечения:")
+    #     pq.display()
     
-#     print(f"Следующий элемент: {pq.peek()}")
-#     print(f"Извлекаем: {pq.pop()}")
-#     print("Содержимое после извлечения:")
-#     pq.display()
-    
-#     print("\n" + "="*50 + "\n")
-    
-#     # Очередь
-#     print("2. ОЧЕРЕДЬ (FIFO):")
-#     queue = Queue()
-    
-#     # Добавляем элементы
-#     queue.enqueue(1)
-#     queue.enqueue(2)
-#     queue.enqueue(3)
-    
-#     print("Содержимое после добавления:")
-#     queue.display()
-    
-#     print(f"Первый в очереди: {queue.peek()}")
-#     print(f"Извлекаем: {queue.dequeue()}")
-#     print("Содержимое после извлечения:")
-#     queue.display()
-    
-#     print("\n" + "="*50 + "\n")
-    
-#     # Стек
-#     print("3. СТЕК (LIFO):")
-#     stack = Stack()
-    
-#     # Добавляем элементы
-#     stack.push("Первый")
-#     stack.push("Второй")
-#     stack.push("Третий")
-    
-#     print("Содержимое после добавления:")
-#     stack.display()
-    
-#     print(f"Верхний элемент: {stack.peek()}")
-#     print(f"Извлекаем: {stack.pop()}")
-#     print("Содержимое после извлечения:")
-#     stack.display()
