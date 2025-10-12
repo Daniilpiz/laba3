@@ -1,5 +1,4 @@
 class Node:
-    """Узел связного списка"""
     def __init__(self, data, priority=None):
         self.data = data
         self.priority = priority
@@ -26,7 +25,6 @@ class PriorityQueue:
         """Добавление элемента с приоритетом"""
         new_node = Node(data, priority)
         
-        # Если очередь пуста или новый элемент имеет высший приоритет чем голова
         if self.is_empty() or priority > self.head.priority:
             new_node.next = self.head
             self.head = new_node
@@ -41,12 +39,10 @@ class PriorityQueue:
             current.next = new_node
     
     def pop(self):
-        """Извлечение элемента с наивысшим приоритетом"""
         if self.is_empty():
             raise IndexError("Приоритетная очередь пуста")
         
         data = self.head.data
-        "сделать, чтобы можгно было из всео выбратьопределённый элемент изменить или удалить"
         if self.head.next is None:
             self.head = None  
         else:
@@ -55,13 +51,12 @@ class PriorityQueue:
         return data
     
     def peek(self):
-        """Просмотр элемента с наивысшим приоритетом без извлечения"""
         if self.is_empty():
             raise IndexError("Приоритетная очередь пуста")
         return self.head.data
     
     def display(self):
-        """Вывод содержимого очереди"""
+        
         if self.is_empty():
             print("Приоритетная очередь пуста")
             return
@@ -96,13 +91,11 @@ class PriorityQueue:
 
 
 class Queue:
-    """Очередь (FIFO - First In First Out)"""
     def __init__(self):
         self.head = None
         self.tail = None
     
     def is_empty(self):
-        """Проверка на пустоту"""
         return self.head is None
     
     def leng(self):
@@ -186,17 +179,14 @@ class Stack:
         return cnt
     
     def is_empty(self):
-        """Проверка на пустоту"""
         return self.top is None
     
     def push(self, data):
-        """Добавление элемента на вершину стека"""
         new_node = Node(data)
         new_node.next = self.top
         self.top = new_node
     
     def pop(self):
-        """Извлечение элемента с вершины стека"""
         if self.is_empty():
             raise IndexError("Стек пуст")
         
@@ -205,13 +195,11 @@ class Stack:
         return data
     
     def peek(self):
-        """Просмотр вершины стека без извлечения"""
         if self.is_empty():
             raise IndexError("Стек пуст")
         return self.top.data
     
     def display(self):
-        """Вывод содержимого стека"""
         if self.is_empty():
             print("Стек пуст")
             return
